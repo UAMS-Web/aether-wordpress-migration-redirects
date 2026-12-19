@@ -6,6 +6,14 @@ A Statamic add-on for the migration redirect generator, which builds redirects f
 
 - PHP 8.4 or later
 - Statamic 6.43.2 or later
+- The PHP `gd` extension, which packages that the dependencies bring in require
+- A global set with the handle `redirects`, which the site creates (Control Panel, under Globals). The command writes its rules there, and stops with a message when the set is missing.
+- Content imported from WordPress by [`uams-web/aether-wordpress-importer`](https://github.com/UAMS-Web/aether-wordpress-importer), or stamped with the same fields. Without them there is nothing to redirect.
+
+The add-on installs two others, which have requirements of their own:
+
+- `uams-web/aether-posts` makes news release PDFs with headless Chrome, so a server that saves news releases needs [Node and Chrome](https://spatie.be/docs/browsershot/v5/requirements).
+- `uams-web/aether-redirects` needs a patch in the host on a site that has `redirect_domains` or `redirect_hosts` collections. See [its README](https://github.com/UAMS-Web/aether-redirects#host-patch-requirement).
 
 ## Installation
 
@@ -24,7 +32,9 @@ php artisan content:generate-migration-redirects --dry-run
 php artisan content:generate-migration-redirects
 ```
 
+- The rules are written as approved, so they serve as soon as the command finishes. `uams-web/aether-redirects` answers a `404` with them, with no template change.
 - A source that an existing redirect already covers is skipped, so the command is safe to run again after a re-import.
+- Sources are matched by path only. On a multisite, the first rule planned for a path wins, and later ones are counted as skipped.
 - `--retired-from=<file>` takes one retired WordPress permalink per line. Each becomes a `301` to its nearest surviving ancestor, or a `410`.
 - `--dedup-redirects=<file>` takes a JSON list of `source` and `target` pairs for posts dropped as duplicates. Pairs that carry WordPress post ids also need `--dedup-site=<handle>`.
 - Where a `posts` collection exists, the WordPress feed URLs point to `/feed.xml`, which `uams-web/aether-posts` serves.

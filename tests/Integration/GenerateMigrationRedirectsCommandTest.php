@@ -5,6 +5,8 @@ declare(strict_types=1);
 use Illuminate\Support\Facades\Artisan;
 use Mockery\Adapter\Phpunit\MockeryPHPUnitIntegration;
 use Mockery\MockInterface;
+use Statamic\Facades\GlobalSet;
+use Statamic\Globals\Variables;
 use UAMSWeb\Aether\WordPressMigrationRedirects\Console\Commands\GenerateMigrationRedirects;
 use UAMSWeb\Aether\WordPressMigrationRedirects\Services\MigrationRedirectGenerator;
 use UAMSWeb\Aether\WordPressMigrationRedirects\Services\MigrationRedirectReport;
@@ -23,6 +25,11 @@ uses(MockeryPHPUnitIntegration::class);
 covers(GenerateMigrationRedirects::class);
 
 beforeEach(function (): void {
+    // The command refuses to run without the site's redirects global
+    $global = mustBe(Statamic\Globals\GlobalSet::class, GlobalSet::make('redirects'), 'the redirects global');
+    $global->save();
+    mustBe(Variables::class, $global->makeLocalization('default'), 'its default localization')->save();
+
     $this->redirectsDir = sys_get_temp_dir().'/generate-migration-redirects-'.bin2hex(random_bytes(6));
     mkdir($this->redirectsDir);
 });
@@ -308,3 +315,14 @@ it('reads 1 as a post id, written as an integer or as digits', function (): void
     expect(Artisan::call('content:generate-migration-redirects', ['--dedup-redirects' => $path, '--dedup-site' => 'default']))->toBe(0)
         ->and(array_filter(migrationRedirectOutputLines(), static fn (string $line): bool => str_starts_with($line, 'Duplicate pair')))->toBe([]);
 });
+
+it('fails before planning when the site has no redirects global set', function (array $options): void {
+    mustBe(Statamic\Globals\GlobalSet::class, GlobalSet::findByHandle('redirects'), 'the redirects global')->delete();
+    forbidMigrationRedirectGenerator();
+
+    expect(Artisan::call('content:generate-migration-redirects', $options))->toBe(1)
+        ->and(Artisan::output())->toContain('No "redirects" global set was found. Create a global set with the handle "redirects"');
+})->with([
+    'a dry run' => [['--dry-run' => true]],
+    'a real run' => [[]],
+]);

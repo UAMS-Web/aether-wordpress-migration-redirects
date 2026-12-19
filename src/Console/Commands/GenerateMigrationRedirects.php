@@ -7,7 +7,9 @@ namespace UAMSWeb\Aether\WordPressMigrationRedirects\Console\Commands;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
+use Statamic\Facades\GlobalSet;
 use Statamic\Facades\Site;
+use UAMSWeb\Aether\Redirects\Services\MarketingRedirectStore;
 use UAMSWeb\Aether\WordPressMigrationRedirects\Services\MigrationRedirectGenerator;
 
 /**
@@ -41,6 +43,23 @@ class GenerateMigrationRedirects extends Command
     public function handle(MigrationRedirectGenerator $generator): int
     {
         $dryRun = (bool) $this->option('dry-run');
+
+        // The rules are written to the site's `redirects` global set, which the site creates.
+        // Refuse before planning, so a dry run never reports rules that could not be written.
+        /** @var \Statamic\Sites\Site $defaultSite */
+        $defaultSite = Site::default();
+
+        /** @var \Statamic\Globals\GlobalSet|null $global */
+        $global = GlobalSet::findByHandle(MarketingRedirectStore::GLOBAL_HANDLE);
+
+        if ($global?->in($defaultSite->handle()) === null) {
+            $this->error(sprintf(
+                'No "%1$s" global set was found. Create a global set with the handle "%1$s" in the Control Panel, under Globals, then run the command again.',
+                MarketingRedirectStore::GLOBAL_HANDLE,
+            ));
+
+            return self::FAILURE;
+        }
 
         // Load any retired permalinks to disposition; bail on an unreadable path.
         $retired = $this->retiredPaths();
