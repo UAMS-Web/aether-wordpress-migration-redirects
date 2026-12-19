@@ -182,6 +182,40 @@ it('reads one retired permalink a line, whatever the line ending, trimmed and wi
     expect(Artisan::call('content:generate-migration-redirects', ['--retired-from' => $path]))->toBe(0);
 });
 
+it('reads a full retired URL as the path and query a request is matched on', function (): void {
+    $path = $this->redirectsDir.'/retired.txt';
+    file_put_contents($path, implode("\n", [
+        'https://old.uams.test/kirk/',
+        'HTTP://old.uams.test/spock#bridge',
+        'https://old.uams.test/?p=12',
+        'https://old.uams.test/mccoy/?page_id=7',
+        '/uhura/http://elsewhere.test',
+        '',
+        '//sulu#helm',
+        'https://old.uams.test?p=3',
+    ]));
+
+    fakeMigrationRedirectGenerator(false, ['/kirk/', '/spock', '/?p=12', '/mccoy/?page_id=7', '/uhura/http://elsewhere.test', '//sulu#helm', '/?p=3'], [], null, migrationRedirectReport(0, true));
+
+    expect(Artisan::call('content:generate-migration-redirects', ['--retired-from' => $path]))->toBe(0)
+        ->and(Artisan::output())->not->toContain('Retired permalink not read');
+});
+
+it('skips, and says so, a retired line that is the home page or no URL', function (string $line): void {
+    $path = $this->redirectsDir.'/retired.txt';
+    file_put_contents($path, "{$line}\n/sulu\n");
+
+    fakeMigrationRedirectGenerator(false, ['/sulu'], [], null, migrationRedirectReport(0, true));
+
+    expect(Artisan::call('content:generate-migration-redirects', ['--retired-from' => $path]))->toBe(0)
+        ->and(migrationRedirectOutputLines())->toContain("Retired permalink not read (the home page, or not a URL): {$line}");
+})->with([
+    'a full home URL' => ['https://old.uams.test/'],
+    'a home URL without a slash' => ['https://old.uams.test'],
+    'a bare slash' => ['/'],
+    'an unparseable URL' => ['http:///kirk'],
+]);
+
 it('reads an empty --retired-from as no list', function (): void {
     fakeMigrationRedirectGenerator(false, [], [], null, migrationRedirectReport(0, true));
 
