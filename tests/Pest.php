@@ -15,6 +15,8 @@ use UAMSWeb\Aether\WordPressMigrationRedirects\Tests\TestCase;
 
 pest()->extend(TestCase::class)->in('Integration');
 
+require_once __DIR__.'/Support/MigrationRedirects.php';
+
 /**
  * Narrow a value to an instance of a class, failing by name when it is not one.
  *
