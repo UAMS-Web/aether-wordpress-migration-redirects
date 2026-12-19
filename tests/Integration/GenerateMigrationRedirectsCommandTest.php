@@ -28,6 +28,7 @@ beforeEach(function (): void {
     // The command refuses to run without the site's redirects global
     $global = mustBe(Statamic\Globals\GlobalSet::class, GlobalSet::make('redirects'), 'the redirects global');
     $global->save();
+
     mustBe(Variables::class, $global->makeLocalization('default'), 'its default localization')->save();
 
     $this->redirectsDir = sys_get_temp_dir().'/generate-migration-redirects-'.bin2hex(random_bytes(6));
