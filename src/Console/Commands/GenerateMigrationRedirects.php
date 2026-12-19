@@ -281,17 +281,52 @@ class GenerateMigrationRedirects extends Command
             return null;
         }
 
-        // One permalink per line; drop blanks and surrounding whitespace.
+        // One permalink per line, as a full URL or a path; drop blanks and surrounding whitespace.
         $paths = [];
 
         foreach (preg_split('/\r\n|\r|\n/', $contents) ?: [] as $line) {
             $line = trim($line);
 
-            if ($line !== '') {
-                $paths[] = $line;
+            if ($line === '') {
+                continue;
             }
+
+            $path = $this->retiredPath($line);
+
+            // The home page is never retired: a rule for `/` would take it over.
+            if ($path === null || trim($path, '/') === '') {
+                $this->warn(sprintf('Retired permalink not read (the home page, or not a URL): %s', $line));
+
+                continue;
+            }
+
+            $paths[] = $path;
         }
 
         return $paths;
+    }
+
+    /**
+     * Reduce a retired permalink to what a request is matched on: a full URL loses its scheme,
+     * host and fragment and keeps its path and query (`?p=<id>` is a permalink of its own).
+     * Anything else is already a path.
+     *
+     * @return string|null The path, or null when a full URL cannot be parsed
+     */
+    private function retiredPath(string $line): ?string
+    {
+        if (preg_match('#^https?://#i', $line) !== 1) {
+            return $line;
+        }
+
+        $parts = parse_url($line);
+
+        if ($parts === false) {
+            return null;
+        }
+
+        $query = isset($parts['query']) ? '?'.$parts['query'] : '';
+
+        return ($parts['path'] ?? '/').$query;
     }
 }

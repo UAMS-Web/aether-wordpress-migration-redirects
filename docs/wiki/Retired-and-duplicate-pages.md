@@ -2,11 +2,11 @@ Some WordPress pages are not imported, because they were retired or were duplica
 
 ## Retired pages
 
-1. Write one path per line, without the scheme and host:
+1. Write one permalink per line, as a full URL or a path:
 
    ```text
    /about-us/team/
-   /old-campaign/
+   https://old.example.test/old-campaign/
    ```
 
 2. Preview, then run again without `--dry-run`:
@@ -17,7 +17,7 @@ Some WordPress pages are not imported, because they were retired or were duplica
 
 Each path gets a `301` to the nearest part of its path that still exists on the site. `/news/old-story` goes to `/news` when `/news` is a page. The home page does not count. With no such page, the path answers `410 Gone`.
 
-**Warning:** a full URL such as `https://old.example.test/old-campaign/` is accepted but its rule never matches ([issue](https://github.com/UAMS-Web/aether-wordpress-migration-redirects/issues/24)).
+The home page is never retired: a line naming it is listed as not read.
 
 ## Duplicate posts
 

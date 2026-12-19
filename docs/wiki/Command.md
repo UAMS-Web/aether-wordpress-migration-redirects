@@ -5,7 +5,7 @@
 | Option | Value | Effect |
 | --- | --- | --- |
 | `--dry-run` | none | Reports what would be written, and writes nothing. |
-| `--retired-from` | a file, one path per line | Redirects each retired path, or marks it `410 Gone`. |
+| `--retired-from` | a file, one URL or path per line | Redirects each retired path, or marks it `410 Gone`. |
 | `--dedup-redirects` | a JSON file | Redirects each dropped duplicate to the kept post. |
 | `--dedup-site` | a site handle | The site the duplicates were imported into. Required when a pair carries a post id. |
 

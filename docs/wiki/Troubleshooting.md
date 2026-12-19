@@ -1,7 +1,6 @@
 One entry per symptom, as you meet it: the message or behavior, its cause, and the fix.
 
 - [The command says no redirects global set was found](#the-command-says-no-redirects-global-set-was-found)
-- [A retired address still answers 404](#a-retired-address-still-answers-404)
 - [A query address such as /?p=12 does not redirect](#a-query-address-such-as-p12-does-not-redirect)
 - [Every line reads 0 except Skipped](#every-line-reads-0-except-skipped)
 - [The command asks for --dedup-site](#the-command-asks-for---dedup-site)
@@ -17,14 +16,6 @@ No "redirects" global set was found. Create a global set with the handle "redire
 **Cause:** the command writes its rules to a global set with the handle `redirects`, and the site has none. `uams-web/aether-redirects` leaves creating it to the site.
 
 **Fix:** in the Control Panel, under Globals, create a global set with the handle `redirects`. It needs no fields of its own. Then run the command again.
-
-## A retired address still answers 404
-
-The rule in the Redirects global has a source that starts with `/https://`.
-
-**Cause:** the `--retired-from` file held a full URL, and the command reads each line as a path ([issue](https://github.com/UAMS-Web/aether-wordpress-migration-redirects/issues/24)).
-
-**Fix:** delete those rules, keep only the path on each line of the file, and run the command again.
 
 ## A query address such as /?p=12 does not redirect
 
