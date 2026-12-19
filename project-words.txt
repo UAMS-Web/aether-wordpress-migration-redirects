@@ -554,6 +554,7 @@ subpages
 subpaths
 subshell
 subsite
+subsites
 subtest
 suggestable
 superproject

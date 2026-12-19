@@ -16,7 +16,9 @@
     "dictionaries": ["project-words"],
     "overrides": [
         // A repository name, cited as the source of the decision the comment describes.
-        { "filename": "rector.php", "words": ["uamswp"] }
+        { "filename": "rector.php", "words": ["uamswp"] },
+        // Invented author logins and a routing term in the redirect tests.
+        { "filename": "tests/Integration/*.php", "words": ["nyota", "uhura", "unrouted"] }
     ],
     // scripts/spell.mjs reads files with --dot so .github/ and .githooks/ are checked, which also makes
     // every other dot-path reachable. Each exclusion below is deliberate.

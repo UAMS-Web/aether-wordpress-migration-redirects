@@ -5,12 +5,16 @@ declare(strict_types=1);
 namespace UAMSWeb\Aether\WordPressMigrationRedirects\Tests;
 
 use Illuminate\Foundation\Application;
+use Statamic\Facades\Stache;
 use Statamic\Testing\AddonTestCase;
 use UAMSWeb\Aether\WordPressMigrationRedirects\ServiceProvider;
 
 /**
  * Base class for the Integration suite: boots a minimal Statamic through
  * Orchestra Testbench with this add-on's provider registered.
+ *
+ * What a test saves (collections, entries, globals, asset containers) goes to a
+ * throwaway directory of its own process, emptied before and after each test.
  */
 abstract class TestCase extends AddonTestCase
 {
@@ -20,6 +24,40 @@ abstract class TestCase extends AddonTestCase
      * @var string Class name of this add-on's service provider.
      */
     protected string $addonServiceProvider = ServiceProvider::class;
+
+    /**
+     * Start each test from an empty Stache.
+     */
+    #[\Override]
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // Drop what a crashed run left behind, then forget the index built from it
+        app('files')->deleteDirectory(self::stachePath());
+        Stache::clear();
+    }
+
+    /**
+     * Remove what the test saved.
+     */
+    #[\Override]
+    protected function tearDown(): void
+    {
+        app('files')->deleteDirectory(self::stachePath());
+
+        parent::tearDown();
+    }
+
+    /**
+     * The directory this process's Stache stores save to.
+     *
+     * @return string Absolute path.
+     */
+    private static function stachePath(): string
+    {
+        return storage_path('framework/testing/stache-'.(getenv('TEST_TOKEN') ?: 'seq').'-'.getmypid());
+    }
 
     /**
      * Give each parallel worker its own add-on manifest.
@@ -69,6 +107,15 @@ abstract class TestCase extends AddonTestCase
     {
         // Let Statamic's test case configure the environment first
         parent::getEnvironmentSetUp($app);
+
+        // Move every Stache store from the shared fixtures directory to this process's own
+        foreach (array_keys((array) $app['config']->get('statamic.stache.stores')) as $store) {
+            $key = "statamic.stache.stores.{$store}.directory";
+            $directory = $app['config']->get($key);
+            if (is_string($directory) && str_contains($directory, 'tests/__fixtures__')) {
+                $app['config']->set($key, self::stachePath().str($directory)->after('tests/__fixtures__'));
+            }
+        }
 
         // Point the license-check cache at this worker's directory, if any
         $path = self::outpostCachePath($_SERVER['TEST_TOKEN'] ?? null);
