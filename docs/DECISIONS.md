@@ -65,3 +65,13 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** Linux only, which leaves both guards untested where they matter. Windows and macOS legs: no failure that only macOS shows is on record.
 
 **Companion.** `UAMS-Web/statamic-addon-template#201`.
+
+## 2026-12-19: The migration redirect generator lives in its own add-on (#1)
+
+**Decision.** The migration redirect generator moves out of the UAMS site into this add-on, `uams-web/aether-wordpress-migration-redirects`. A site can remove the add-on once its migration is finished, and the code is kept for later migrations.
+
+**Why.** The generator is needed only while a site is being migrated from WordPress, so it does not belong in the site's permanent code.
+
+**Rejected.** Leaving it in `UAMS-Web/uams-statamic`: the site would carry it after the migration, and another migration could not reuse it without copying it.
+
+**Companion.** `UAMS-Web/aether-wordpress-migration-redirects#1`.

@@ -1,12 +1,15 @@
 {
-    "name": "uams-web/statamic-addon-template",
-    "description": "Starting point for UAMS Statamic add-ons. Replace this description when you start an add-on from it.",
+    "name": "uams-web/aether-wordpress-migration-redirects",
+    "description": "Generate redirects from WordPress URLs while a site migrates to Statamic.",
     "keywords": [
         "statamic",
-        "statamic-addon"
+        "statamic-addon",
+        "redirects",
+        "wordpress",
+        "migration"
     ],
     "type": "statamic-addon",
-    "homepage": "https://github.com/UAMS-Web/statamic-addon-template",
+    "homepage": "https://github.com/UAMS-Web/aether-wordpress-migration-redirects",
     "authors": [
         {
             "name": "UAMS Web Services"
@@ -17,27 +20,27 @@
         }
     ],
     "support": {
-        "issues": "https://github.com/UAMS-Web/statamic-addon-template/issues",
-        "source": "https://github.com/UAMS-Web/statamic-addon-template"
+        "issues": "https://github.com/UAMS-Web/aether-wordpress-migration-redirects/issues",
+        "source": "https://github.com/UAMS-Web/aether-wordpress-migration-redirects"
     },
     "autoload": {
         "psr-4": {
-            "UAMSWeb\\AddonTemplate\\": "src/"
+            "UAMSWeb\\Aether\\WordPressMigrationRedirects\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "UAMSWeb\\AddonTemplate\\Tests\\": "tests/"
+            "UAMSWeb\\Aether\\WordPressMigrationRedirects\\Tests\\": "tests/"
         }
     },
     "extra": {
         "statamic": {
-            "name": "Statamic Addon Template",
-            "description": "Replace this description when you start an add-on from the template."
+            "name": "Aether WordPress Migration Redirects",
+            "description": "Generate redirects from WordPress URLs while a site migrates to Statamic."
         },
         "laravel": {
             "providers": [
-                "UAMSWeb\\AddonTemplate\\ServiceProvider"
+                "UAMSWeb\\Aether\\WordPressMigrationRedirects\\ServiceProvider"
             ]
         },
         "composer-exit-on-patch-failure": true
