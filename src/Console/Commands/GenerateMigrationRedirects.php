@@ -324,15 +324,4 @@ class GenerateMigrationRedirects extends Command
 
         return \is_string($query) ? "{$path}?{$query}" : $path;
     }
-
-        $parts = parse_url($line);
-
-        if ($parts === false) {
-            return null;
-        }
-
-        $query = isset($parts['query']) ? '?'.$parts['query'] : '';
-
-        return ($parts['path'] ?? '/').$query;
-    }
 }
