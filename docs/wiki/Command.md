@@ -33,7 +33,7 @@ The command exits `1` without writing when the global is missing, a file cannot 
 | Feeds, such as `/feed` and `/news/feed` | a `posts` collection exists | `/feed.xml` |
 | `/page/<number>` | a `posts` collection exists | the mounted page, else `410 Gone` |
 
-**Note:** `uams-web/aether-redirects` matches paths only, so the `/?p=<id>` rules need middleware in the site to serve them.
+`uams-web/aether-redirects` serves a `/?p=<id>` rule for both `?p=` and `?page_id=` requests.
 
 Running the command again is safe. A source that already has a rule, whether generated or written by hand, is skipped. Sources are paths, so on a multisite the first rule for a path wins.
 

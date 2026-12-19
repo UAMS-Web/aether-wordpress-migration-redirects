@@ -38,7 +38,7 @@ php artisan content:generate-migration-redirects
 - `--retired-from=<file>` takes one retired WordPress permalink per line, as a full URL or a path. Each becomes a `301` to its nearest surviving ancestor, or a `410`.
 - `--dedup-redirects=<file>` takes a JSON list of `source` and `target` pairs for posts dropped as duplicates. Pairs that carry WordPress post ids also need `--dedup-site=<handle>`.
 - Where a `posts` collection exists, the WordPress feed URLs point to `/feed.xml`, which `uams-web/aether-posts` serves.
-- The `?p=<id>` and `?page_id=<id>` redirects are written here, but `uams-web/aether-redirects` matches paths only. A site serves them with its own middleware.
+- `uams-web/aether-redirects` serves the `?p=<id>` redirects written here, for `?page_id=<id>` requests too.
 
 ## License
 
