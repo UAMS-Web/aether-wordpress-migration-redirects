@@ -1,20 +1,15 @@
 One entry per symptom, as you meet it: the message or behavior, its cause, and the fix.
 
-- [A symptom as the reader meets it](#a-symptom-as-the-reader-meets-it)
-- [Fixed](#fixed)
+- [The command says no redirects global set was found](#the-command-says-no-redirects-global-set-was-found)
 
-## A symptom as the reader meets it
+## The command says no redirects global set was found
 
-The page does <what the reader sees>, and the log holds:
+`content:generate-migration-redirects` stops, with or without `--dry-run`:
 
 ```text
-local.ERROR: <the exact message>
+No "redirects" global set was found. Create a global set with the handle "redirects" in the Control Panel, under Globals, then run the command again.
 ```
 
-**Cause:** <why it happens.>
+**Cause:** the command writes its rules to a global set with the handle `redirects`, and the site has none. `uams-web/aether-redirects` leaves creating it to the site.
 
-**Fix:** <what to change.>
-
-## Fixed
-
-Problems fixed in a release stay here, with the release that fixed them, instead of being deleted.
+**Fix:** in the Control Panel, under Globals, create a global set with the handle `redirects`. It needs no fields of its own. Then run the command again.
