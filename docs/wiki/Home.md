@@ -1,17 +1,15 @@
-Replace this paragraph with what the add-on does and who it is for.
+This add-on writes the redirects a site needs when it moves from WordPress to Statamic. It compares the WordPress URL stamped on each imported entry and asset with the URL it has now, and records a redirect for each one that changed.
 
-This wiki holds the documentation: a walkthrough, task guides by role, the reference, and troubleshooting. The [README](https://github.com/UAMS-Web/aether-wordpress-migration-redirects#readme) keeps an overview, the requirements and installation.
-
-The pages in this folder are skeletons, one per page shape the `github-wiki` skill describes. Copy each, fill it in, rename it for its subject, and keep Home, the sidebar and the footer listing the same pages under the same labels.
+This wiki holds the documentation: a walkthrough, guides, the command reference and troubleshooting. The [README](https://github.com/UAMS-Web/aether-wordpress-migration-redirects#readme) keeps an overview, the requirements and installation.
 
 ## Getting started
 
-- [Installation (README)](https://github.com/UAMS-Web/aether-wordpress-migration-redirects#installation): add the package to a Statamic install.
-- [Walkthrough](Walkthrough.md): a first use of the add-on, from nothing to a visible result.
+- [Installation (README)](https://github.com/UAMS-Web/aether-wordpress-migration-redirects#installation): add the package to a Statamic site.
+- [Walkthrough](Walkthrough.md): preview the redirects, write them, and check one.
 
 ## Guides
 
-- [Task guide](Task-guide.md): one task, the steps, and the reference it used.
+- [Retired and duplicate pages](Retired-and-duplicate-pages.md): redirect content that was not imported.
 
 ## Troubleshooting
 
@@ -19,7 +17,7 @@ The pages in this folder are skeletons, one per page shape the `github-wiki` ski
 
 ## Reference
 
-- [Reference](Reference.md): every setting, tag, command or permission of one area.
+- [Command](Command.md): every option, what gets written and what the summary counts.
 
 ## Project
 

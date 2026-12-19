@@ -7,7 +7,7 @@
 
 **Guides**
 
-- [Task guide](Task-guide.md)
+- [Retired and duplicate pages](Retired-and-duplicate-pages.md)
 
 **Troubleshooting**
 
@@ -15,7 +15,7 @@
 
 **Reference**
 
-- [Reference](Reference.md)
+- [Command](Command.md)
 - [README](https://github.com/UAMS-Web/aether-wordpress-migration-redirects#readme)
 
 **Project**
