@@ -80,7 +80,7 @@ final class StructuralRedirectSynthesizer
      * WordPress resolves `/?p=<id>` for *any* post type, and its post ids are
      * unique across types, so one rule per entity covers both the `?p=` and
      * `?page_id=` spellings: the middleware in `aether-redirects` looks
-     * the latter onto this source rather than storing a second, identical row.
+     * the latter up under this source, so no second, identical row is needed.
      *
      * @param  int  $postId  The entity's stamped WordPress post id
      * @param  string  $entryUrl  The entity's current Statamic URL
