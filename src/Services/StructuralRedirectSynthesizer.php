@@ -79,7 +79,7 @@ final class StructuralRedirectSynthesizer
      *
      * WordPress resolves `/?p=<id>` for *any* post type, and its post ids are
      * unique across types, so one rule per entity covers both the `?p=` and
-     * `?page_id=` spellings — the host site's serving middleware normalizes
+     * `?page_id=` spellings: the middleware in `aether-redirects` looks
      * the latter onto this source rather than storing a second, identical row.
      *
      * @param  int  $postId  The entity's stamped WordPress post id
@@ -95,24 +95,10 @@ final class StructuralRedirectSynthesizer
         }
 
         return MigrationRedirect::moved(
-            self::queryPermalinkSource($postId),
+            RedirectSource::wordPressPermalink($postId),
             $entryUrl,
             sprintf('WordPress ugly permalink ?p=%d.', $postId),
         );
-    }
-
-    /**
-     * The canonical stored source for a WordPress post id's ugly permalink.
-     *
-     * Shared with the serving middleware so a request's `?p=` / `?page_id=` is
-     * looked up under exactly the key the generator wrote.
-     *
-     * @param  int  $postId  The WordPress post id
-     * @return string The canonical `/?p=<id>` source
-     */
-    public static function queryPermalinkSource(int $postId): string
-    {
-        return '/?p='.$postId;
     }
 
     /**

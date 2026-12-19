@@ -1,7 +1,6 @@
 One entry per symptom, as you meet it: the message or behavior, its cause, and the fix.
 
 - [The command says no redirects global set was found](#the-command-says-no-redirects-global-set-was-found)
-- [A query address such as /?p=12 does not redirect](#a-query-address-such-as-p12-does-not-redirect)
 - [Every line reads 0 except Skipped](#every-line-reads-0-except-skipped)
 - [The command asks for --dedup-site](#the-command-asks-for---dedup-site)
 
@@ -16,12 +15,6 @@ No "redirects" global set was found. Create a global set with the handle "redire
 **Cause:** the command writes its rules to a global set with the handle `redirects`, and the site has none. `uams-web/aether-redirects` leaves creating it to the site.
 
 **Fix:** in the Control Panel, under Globals, create a global set with the handle `redirects`. It needs no fields of its own. Then run the command again.
-
-## A query address such as /?p=12 does not redirect
-
-**Cause:** `uams-web/aether-redirects` matches paths only, so the rule is stored but not matched.
-
-**Fix:** serve these rules with middleware in the site.
 
 ## Every line reads 0 except Skipped
 

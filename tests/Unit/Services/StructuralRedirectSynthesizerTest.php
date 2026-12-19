@@ -69,11 +69,6 @@ it('plans no ugly permalink without a usable id or a URL to land on', function (
     'blank URL' => [4207, '   '],
 ]);
 
-it('exposes the ugly-permalink source the middleware looks rules up under', function (): void {
-    // The generator writes this key and the middleware reads it; they must agree.
-    expect(StructuralRedirectSynthesizer::queryPermalinkSource(4207))->toBe('/?p=4207');
-});
-
 it('plans a 301 from an attachment page to the migrated asset', function (): void {
     $plan = planned((new StructuralRedirectSynthesizer)->attachmentPage(
         'https://old.uams.test/2019/05/a-post/brochure/',
