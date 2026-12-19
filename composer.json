@@ -9,6 +9,7 @@
         "migration"
     ],
     "type": "statamic-addon",
+    "license": "MIT",
     "homepage": "https://github.com/UAMS-Web/aether-wordpress-migration-redirects",
     "authors": [
         {

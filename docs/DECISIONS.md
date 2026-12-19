@@ -75,3 +75,13 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** Leaving it in `UAMS-Web/uams-statamic`: the site would carry it after the migration, and another migration could not reuse it without copying it.
 
 **Companion.** `UAMS-Web/aether-wordpress-migration-redirects#1`.
+
+## 2026-12-19: The add-on is MIT licensed, ahead of UAMS legal's decision (#4)
+
+**Decision.** The add-on is MIT licensed: a `LICENSE` file with the same text as `UAMS-Web/aether-people`, and `"license": "MIT"` in `composer.json`.
+
+**Why.** A public package needs a declared license, and the sibling add-ons are MIT. The file can change if UAMS legal decides otherwise in `UAMS-Web/uams-statamic#261`.
+
+**Rejected.** Waiting for UAMS legal before declaring a license.
+
+**Companion.** `UAMS-Web/aether-wordpress-migration-redirects#4`.
