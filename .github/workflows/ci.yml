@@ -2,8 +2,8 @@ name: CI
 
 # This workflow calls the shared job chain in UAMS-Web/uams-ci-workflows and adds the jobs that
 # chain does not provide, plus the one job a ruleset requires, `CI`. The chain (Composer validate,
-# synced files, no-emoji, aggregate-needs, Pint, Rector, PHPStan, mutate-ignore, Pest; mutate is
-# off here) lives in that repository; its checks report as `checks / <job name> (<operating system>)`.
+# synced files, no-emoji, aggregate-needs, Pint, Rector, PHPStan, mutate-ignore, mutate, Pest)
+# lives in that repository; its checks report as `checks / <job name> (<operating system>)`.
 # The
 # `.claude/skills/code-quality/templates/ci.yml` template in UAMS-Web/uams-claude-skills is the
 # form this file adopts (UAMS-Web/uams-claude-skills#492). The jobs below the call are this
@@ -12,13 +12,9 @@ name: CI
 # THE PIN. `uses:` names a release tag of the reusable workflow, never a branch, so a change to
 # the chain reaches this repository only when the tag here moves. Dependabot offers that move in a
 # pull request.
-# `mutate: false` because the template's `src/` holds no code a mutator changes: the chain's full
-# mutation pass on a push to `main` would create no mutants and fail by design (measured:
-# `composer mutate -- --min=100` prints "0 Mutations for 0 Files created", exit 1). An add-on whose
-# `src/` has code deletes that input. `mutate-ignore: true` keeps the check of the
-# `@pest-mutate-ignore` annotations: the chain's `mutation` job still runs that check and skips the
-# mutation run inside it. `Chain result` accepts a job that an input switched off and fails on any
-# other skip.
+# THE MUTATION PASS. The chain's `mutate` job is on. A pull request or a push mutates only the PHP
+# files under `mutate-paths` that the commit changes; the weekly scheduled run, and a manual one,
+# mutate everything.
 #
 # RUNNER LEGS. Every job runs on `ubuntu-latest`, and the chain's `pest` job on `windows-latest` too
 # (`windows-jobs: pest`): parallel Pest workers have failed in ways only Windows shows. No job runs
@@ -58,11 +54,11 @@ on:
     branches: [main]
   # Lets the workflow be run on demand against a branch.
   workflow_dispatch:
-  # Daily, on the default branch: an advisory published after a pull request merged shows up in
-  # `audit` below. A schedule runs the whole workflow, so every other job runs daily too, which
-  # costs nothing on a public repository and catches an upstream change that breaks the build.
+  # Weekly, Mondays at 06:17 UTC, on the default branch: the full mutation pass, and an advisory
+  # published after a pull request merged shows up in `audit` below. A schedule runs the whole
+  # workflow, so every other job runs weekly too.
   schedule:
-    - cron: '17 6 * * *'
+    - cron: '17 6 * * 1'
 
 # A new push to a pull request cancels that pull request's stale run. Every other run (a push to
 # `main`, a schedule, a dispatch) gets a group keyed on its commit, so a later push cannot cancel it
@@ -84,10 +80,6 @@ jobs:
       linux-only: true
       # See RUNNER LEGS in the header.
       windows-jobs: pest
-      mutate: false
-      # `mutate: false` would skip this job too; it audits the `@pest-mutate-ignore` annotations
-      # without a mutation pass.
-      mutate-ignore: true
       mutate-paths: src
       # Reports, per test file a pull request changes, how it fares against the base branch's
       # source. It never gates. `tests/Unit` boots nothing; no other directory is measured yet.
@@ -128,7 +120,7 @@ jobs:
           tools: composer:v2
 
       # Reads `composer.lock`, so it needs no install. It fails on any advisory in a locked
-      # package, on a pull request and on the daily schedule. `--abandoned=ignore` leaves
+      # package, on a pull request and on the weekly schedule. `--abandoned=ignore` leaves
       # abandoned-package reports out: the command's default fails on them, and they are not
       # a security advisory.
       - run: composer audit --locked --abandoned=ignore
