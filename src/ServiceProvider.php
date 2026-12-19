@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace UAMSWeb\Aether\WordPressMigrationRedirects;
 
+use Illuminate\Console\Command;
 use Statamic\Providers\AddonServiceProvider;
+use UAMSWeb\Aether\WordPressMigrationRedirects\Console\Commands\GenerateMigrationRedirects;
 
 /**
  * Service provider for the add-on.
@@ -35,6 +37,15 @@ class ServiceProvider extends AddonServiceProvider
             'resources/css/cp.css',
         ],
         'publicDirectory' => 'resources/dist',
+    ];
+
+    /**
+     * The Artisan commands the add-on registers.
+     *
+     * @var list<class-string<Command>>
+     */
+    protected $commands = [
+        GenerateMigrationRedirects::class,
     ];
 
     /**

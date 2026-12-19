@@ -12,12 +12,12 @@
     ],
     "bands": {
         "suite": {
-            "expected": 0,
-            "why": "No test skips. The reusable workflow reads the band `suite`; every test in the Unit and Integration suites runs."
+            "expected": 2,
+            "why": "Two cases of the unreadable-list-file test skip where mode 000 does not stop a read (Windows, root). The reusable workflow reads the band `suite`."
         },
         "parallel": {
-            "expected": 0,
-            "why": "No test skips. Every test in the Unit and Integration suites runs."
+            "expected": 2,
+            "why": "Two cases of the unreadable-list-file test skip where mode 000 does not stop a read (Windows, root)."
         }
     }
 }

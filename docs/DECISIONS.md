@@ -85,3 +85,23 @@ Oldest first, one entry per closed decision, so **a new entry is appended to the
 **Rejected.** Waiting for UAMS legal before declaring a license.
 
 **Companion.** `UAMS-Web/aether-wordpress-migration-redirects#4`.
+
+## 2026-12-19: The generator moves here unchanged and requires the redirects and posts add-ons (#5)
+
+**Decision.** The migration redirect generator and its command move from `UAMS-Web/uams-statamic` with their signature, stored redirect format and tests. The add-on requires `uams-web/aether-redirects`, whose store it writes to, and `uams-web/aether-posts`, which serves the `/feed.xml` that the feed redirects point to. The tests that ran in the site run here in the `Integration` suite.
+
+**Why.** A feed redirect is only correct where something serves `/feed.xml`.
+
+**Rejected.** Listing `uams-web/aether-posts` under `suggest`: the install would be lighter, but the feed redirects could point to a URL that nothing serves.
+
+**Companion.** `UAMS-Web/aether-wordpress-migration-redirects#5`.
+
+## 2026-12-19: The `?p=` middleware and its key move into `aether-redirects` (#5)
+
+**Decision.** The site's `RedirectWordPressQueryPermalinks` middleware and the `/?p=<id>` key it reads move into `uams-web/aether-redirects`, which already serves the rules. This add-on ships the key unchanged and points at that one definition once it is released.
+
+**Why.** The middleware outlives a migration. It uses the generator code only for that key, so pointing it at this add-on would break the site when the add-on is removed.
+
+**Rejected.** The site keeping the middleware with its own copy of the key: the key would be written in two repositories. Moving the middleware into this add-on: removing the add-on would end the `?p=` redirects.
+
+**Companion.** `UAMS-Web/aether-wordpress-migration-redirects#5`.

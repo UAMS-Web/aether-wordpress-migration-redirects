@@ -48,7 +48,9 @@
     },
     "require": {
         "php": "^8.4",
-        "statamic/cms": "^6.43.2"
+        "statamic/cms": "^6.43.2",
+        "uams-web/aether-posts": ">=0.4.1 <1.0",
+        "uams-web/aether-redirects": ">=0.11.0 <1.0"
     },
     "require-dev": {
         "cweagans/composer-patches": "^2.0",
