@@ -294,7 +294,7 @@ class GenerateMigrationRedirects extends Command
             $path = $this->retiredPath($line);
 
             // The home page is never retired: a rule for `/` would take it over.
-            if ($path === null || trim($path, '/') === '') {
+            if (trim($path, '/') === '') {
                 $this->warn(sprintf('Retired permalink not read (the home page, or not a URL): %s', $line));
 
                 continue;
@@ -311,13 +311,19 @@ class GenerateMigrationRedirects extends Command
      * host and fragment and keeps its path and query (`?p=<id>` is a permalink of its own).
      * Anything else is already a path.
      *
-     * @return string|null The path, or null when a full URL cannot be parsed
+     * @return string The path; `/` when a full URL has none or cannot be parsed
      */
-    private function retiredPath(string $line): ?string
+    private function retiredPath(string $line): string
     {
         if (preg_match('#^https?://#i', $line) !== 1) {
             return $line;
         }
+
+        $path = parse_url($line, PHP_URL_PATH) ?: '/';
+        $query = parse_url($line, PHP_URL_QUERY);
+
+        return \is_string($query) ? "{$path}?{$query}" : $path;
+    }
 
         $parts = parse_url($line);
 

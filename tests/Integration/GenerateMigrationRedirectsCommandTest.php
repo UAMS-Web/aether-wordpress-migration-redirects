@@ -190,11 +190,15 @@ it('reads a full retired URL as the path and query a request is matched on', fun
         'https://old.uams.test/?p=12',
         'https://old.uams.test/mccoy/?page_id=7',
         '/uhura/http://elsewhere.test',
+        '',
+        '//sulu#helm',
+        'https://old.uams.test?p=3',
     ]));
 
-    fakeMigrationRedirectGenerator(false, ['/kirk/', '/spock', '/?p=12', '/mccoy/?page_id=7', '/uhura/http://elsewhere.test'], [], null, migrationRedirectReport(0, true));
+    fakeMigrationRedirectGenerator(false, ['/kirk/', '/spock', '/?p=12', '/mccoy/?page_id=7', '/uhura/http://elsewhere.test', '//sulu#helm', '/?p=3'], [], null, migrationRedirectReport(0, true));
 
-    expect(Artisan::call('content:generate-migration-redirects', ['--retired-from' => $path]))->toBe(0);
+    expect(Artisan::call('content:generate-migration-redirects', ['--retired-from' => $path]))->toBe(0)
+        ->and(Artisan::output())->not->toContain('Retired permalink not read');
 });
 
 it('skips, and says so, a retired line that is the home page or no URL', function (string $line): void {
