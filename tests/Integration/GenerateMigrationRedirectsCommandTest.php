@@ -195,11 +195,27 @@ it('reads a full retired URL as the path and query a request is matched on', fun
         'https://old.uams.test?p=3',
     ]));
 
-    fakeMigrationRedirectGenerator(false, ['/kirk/', '/spock', '/?p=12', '/mccoy/?page_id=7', '/uhura/http://elsewhere.test', '//sulu#helm', '/?p=3'], [], null, migrationRedirectReport(0, true));
+    fakeMigrationRedirectGenerator(false, ['/kirk/', '/spock', '/?p=12', '/?p=7', '/uhura/http://elsewhere.test', '//sulu#helm', '/?p=3'], [], null, migrationRedirectReport(0, true));
 
     expect(Artisan::call('content:generate-migration-redirects', ['--retired-from' => $path]))->toBe(0)
         ->and(Artisan::output())->not->toContain('Retired permalink not read');
 });
+
+it('reads a retired post id link as the source both spellings are served from', function (string $line, string $source): void {
+    $path = $this->redirectsDir.'/retired.txt';
+    file_put_contents($path, "{$line}\n");
+
+    fakeMigrationRedirectGenerator(false, [$source], [], null, migrationRedirectReport(0, true));
+
+    expect(Artisan::call('content:generate-migration-redirects', ['--retired-from' => $path]))->toBe(0);
+})->with([
+    'a page_id path' => ['/?page_id=7', '/?p=7'],
+    'a page_id URL' => ['https://old.uams.test/?page_id=7', '/?p=7'],
+    'p ahead of page_id' => ['/?page_id=7&p=12', '/?p=12'],
+    'page_id when p is no id' => ['/?p=0&page_id=7', '/?p=7'],
+    'other parameters dropped' => ['/?utm_source=mail&p=12', '/?p=12'],
+    'a slug is no id' => ['/?p=kirk', '/?p=kirk'],
+]);
 
 it('skips, and says so, a retired line that is the home page or no URL', function (string $line): void {
     $path = $this->redirectsDir.'/retired.txt';

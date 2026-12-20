@@ -10,6 +10,7 @@ use Illuminate\Console\Command;
 use Statamic\Facades\GlobalSet;
 use Statamic\Facades\Site;
 use UAMSWeb\Aether\Redirects\Services\MarketingRedirectStore;
+use UAMSWeb\Aether\Redirects\Support\RedirectSource;
 use UAMSWeb\Aether\WordPressMigrationRedirects\Services\MigrationRedirectGenerator;
 
 /**
@@ -309,12 +310,23 @@ class GenerateMigrationRedirects extends Command
     /**
      * Reduce a retired permalink to what a request is matched on: a full URL loses its scheme,
      * host and fragment and keeps its path and query (`?p=<id>` is a permalink of its own).
-     * Anything else is already a path.
+     * Anything else is already a path. A line carrying a post id, as `?p=` or `?page_id=`, becomes
+     * the one source `aether-redirects` looks both up under, whatever its path.
      *
      * @return string The path; `/` when a full URL has none or cannot be parsed
      */
     private function retiredPath(string $line): string
     {
+        parse_str((string) parse_url($line, PHP_URL_QUERY), $parameters);
+
+        foreach (['p', 'page_id'] as $name) {
+            $postId = $this->postId($parameters[$name] ?? null);
+
+            if (\is_int($postId)) {
+                return RedirectSource::wordPressPermalink($postId);
+            }
+        }
+
         if (preg_match('#^https?://#i', $line) !== 1) {
             return $line;
         }
