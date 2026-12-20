@@ -17,7 +17,7 @@ Some WordPress pages are not imported, because they were retired or were duplica
 
 Each path gets a `301` to the nearest part of its path that still exists on the site. `/news/old-story` goes to `/news` when `/news` is a page. The home page does not count. With no such page, the path answers `410 Gone`.
 
-The home page is never retired: a line naming it is listed as not read.
+The home page is never retired: a line naming it is listed as not read. A `?p=<id>` or `?page_id=<id>` line is read by its post id, and answers `410 Gone`.
 
 ## Duplicate posts
 
