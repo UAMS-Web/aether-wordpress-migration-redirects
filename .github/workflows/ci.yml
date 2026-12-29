@@ -73,10 +73,13 @@ permissions:
 jobs:
   # The shared chain. Its checks report as `checks / <job name> (<operating system>)`.
   checks:
-    uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.36.0
+    uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.39.6
     # Budget kill-switch: see the RUN_REMOTE_CI note in the header.
     if: vars.RUN_REMOTE_CI != 'false'
     with:
+      # Raises statamic/cms and its dependencies to the newest versions the constraint allows, then runs
+      # `composer stan` and `composer test`, so a new Statamic release that breaks the add-on fails here (#49).
+      compatibility-highest: true
       linux-only: true
       # See RUNNER LEGS in the header.
       windows-jobs: pest
@@ -211,8 +214,9 @@ jobs:
       # Dependency-free, so it needs PHP and nothing else.
       - run: composer test:parallel-safe
 
-  # The add-on promises `statamic/cms` at its `composer.json` constraint and PHP ^8.4, and every
-  # job above runs one combination. These legs run the dependency-sensitive checks (Larastan and
+  # The add-on promises `statamic/cms` at its `composer.json` constraint and PHP ^8.4. Every job
+  # above runs the locked combination, except the chain's `Compatibility highest statamic/cms`,
+  # which raises `statamic/cms` to the newest the constraint allows. These legs run the dependency-sensitive checks (Larastan and
   # Pest) against the others:
   #   - lowest: the lowest `statamic/cms` the constraint allows, with the dependencies it needs
   #     pulled to their lowest, so an API newer than the declared floor fails here.
